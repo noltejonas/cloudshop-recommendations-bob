@@ -1,0 +1,65 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.newsletter-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: $spacing-05;
+}
+
+.newsletter-modal-content {
+  background: $layer-01;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  padding: $spacing-07;
+}
+
+.newsletter-modal-close {
+  position: absolute;
+  top: $spacing-05;
+  right: $spacing-05;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $icon-primary;
+}
+
+.newsletter-modal-form {
+  h2 {
+    font-size: 2rem;
+    margin: 0 0 $spacing-05;
+  }
+  
+  p {
+    margin: 0 0 $spacing-06;
+    color: $text-secondary;
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-05;
+    
+    button[type="submit"] {
+      width: 100%;
+    }
+    
+    .newsletter-modal-decline {
+      background: none;
+      border: none;
+      color: $text-secondary;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,251 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.cloudshop-footer {
+  background: $layer-01;
+  border-top: 1px solid $border-subtle-01;
+  margin-top: auto;
+  
+  // Newsletter Section
+  .footer-newsletter {
+    background: $link-primary;
+    color: $text-on-color;
+    padding: $spacing-08 0;
+    
+    .newsletter-content {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-05;
+      align-items: center;
+      text-align: center;
+      
+      @include breakpoint(md) {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+    
+    .newsletter-text {
+      h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0 0 $spacing-03;
+      }
+      
+      p {
+        margin: 0;
+        opacity: 0.9;
+      }
+    }
+    
+    .newsletter-form {
+      display: flex;
+      gap: $spacing-03;
+      width: 100%;
+      max-width: 400px;
+      
+      .cds--text-input-wrapper {
+        flex: 1;
+      }
+      
+      .cds--text-input {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.3);
+        color: $text-on-color;
+        
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.7);
+        }
+        
+        &:focus {
+          outline: 2px solid rgba(255, 255, 255, 0.5);
+        }
+      }
+      
+      .newsletter-button {
+        white-space: nowrap;
+      }
+    }
+    
+    .newsletter-notification {
+      margin-top: $spacing-03;
+      width: 100%;
+      max-width: 400px;
+    }
+  }
+  
+  // Main Footer Content
+  .footer-main {
+    padding: $spacing-09 0;
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-07;
+      
+      @include breakpoint(sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @include breakpoint(md) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .footer-column {
+      h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 $spacing-05;
+        color: $text-primary;
+      }
+      
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        
+        li {
+          margin-bottom: $spacing-03;
+          
+          a {
+            color: $text-secondary;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            
+            &:hover {
+              color: $link-primary;
+            }
+            
+            &:focus {
+              outline: 2px solid $focus;
+              outline-offset: 2px;
+            }
+          }
+        }
+      }
+      
+      .social-links {
+        display: flex;
+        gap: $spacing-04;
+        margin-bottom: $spacing-05;
+        
+        a {
+          color: $icon-primary;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            color: $link-primary;
+            transform: translateY(-2px);
+          }
+          
+          &:focus {
+            outline: 2px solid $focus;
+            outline-offset: 2px;
+            border-radius: 4px;
+          }
+        }
+      }
+      
+      .footer-selectors {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-03;
+        
+        .footer-select {
+          padding: $spacing-03;
+          background: $field-01;
+          border: 1px solid $border-subtle-01;
+          border-radius: 4px;
+          color: $text-primary;
+          font-size: 0.875rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            background: $field-hover-01;
+          }
+          
+          &:focus {
+            outline: 2px solid $focus;
+            outline-offset: 2px;
+          }
+        }
+      }
+    }
+  }
+  
+  // Bottom Section
+  .footer-bottom {
+    background: $layer-02;
+    padding: $spacing-05 0;
+    border-top: 1px solid $border-subtle-01;
+    
+    .footer-bottom-content {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-05;
+      align-items: center;
+      text-align: center;
+      
+      @include breakpoint(md) {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+    
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-03;
+      align-items: center;
+      
+      @include breakpoint(md) {
+        flex-direction: row;
+        align-items: center;
+      }
+      
+      .payment-label {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        white-space: nowrap;
+      }
+      
+      .payment-icons {
+        display: flex;
+        gap: $spacing-03;
+        flex-wrap: wrap;
+        justify-content: center;
+        
+        span {
+          font-size: 0.875rem;
+          color: $text-secondary;
+        }
+      }
+    }
+    
+    .copyright {
+      p {
+        margin: 0;
+        font-size: 0.875rem;
+        color: $text-secondary;
+      }
+    }
+  }
+  
+  // Container
+  .footer-container {
+    max-width: 1584px;
+    margin: 0 auto;
+    padding: 0 $spacing-05;
+    
+    @include breakpoint(lg) {
+      padding: 0 $spacing-07;
+    }
+  }
+}
+
+// Made with Bob

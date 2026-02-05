@@ -1,0 +1,306 @@
+/**
+ * Filter Components Styles
+ * 
+ * Shared styles for all filter-related components
+ */
+
+// ============================================================================
+// ACTIVE FILTERS
+// ============================================================================
+
+.active-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--cloudshop-spacing-md);
+  padding: var(--cloudshop-spacing-md);
+  background: var(--cds-layer-01);
+  border-radius: var(--cloudshop-radius-lg);
+  border: 1px solid var(--cds-border-subtle);
+  margin-bottom: var(--cloudshop-spacing-lg);
+  flex-wrap: wrap;
+  animation: slideIn 0.3s ease-out;
+  
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cds-text-secondary);
+    white-space: nowrap;
+  }
+  
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cloudshop-spacing-xs);
+    flex: 1;
+    align-items: center;
+  }
+  
+  &__tag {
+    animation: fadeIn 0.2s ease-out;
+  }
+  
+  &__clear-all {
+    white-space: nowrap;
+    font-weight: 600;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ============================================================================
+// SORT DROPDOWN
+// ============================================================================
+
+.sort-dropdown {
+  min-width: 220px;
+  
+  .cds--dropdown {
+    background: var(--cds-layer);
+    border-radius: var(--cloudshop-radius-md);
+    border: 1px solid var(--cds-border-subtle);
+    transition: all var(--cloudshop-transition-fast);
+    
+    &:hover {
+      border-color: var(--cloudshop-primary);
+      box-shadow: var(--cloudshop-shadow-sm);
+    }
+  }
+  
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: var(--cloudshop-spacing-sm);
+    
+    svg {
+      flex-shrink: 0;
+      fill: var(--cds-icon-secondary);
+    }
+  }
+}
+
+// ============================================================================
+// BREADCRUMB NAV
+// ============================================================================
+
+.breadcrumb-nav {
+  margin-bottom: var(--cloudshop-spacing-md);
+  
+  .cds--breadcrumb-item {
+    font-size: 0.875rem;
+    
+    &::after {
+      color: var(--cds-text-secondary);
+    }
+    
+    a {
+      color: var(--cds-link-primary);
+      transition: color var(--cloudshop-transition-fast);
+      
+      &:hover {
+        color: var(--cloudshop-primary);
+        text-decoration: underline;
+      }
+    }
+    
+    &[aria-current="page"] {
+      color: var(--cds-text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+// ============================================================================
+// PRODUCT PAGINATION
+// ============================================================================
+
+.product-pagination {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cloudshop-spacing-lg);
+  padding: var(--cloudshop-spacing-xl) var(--cloudshop-spacing-md);
+  background: var(--cds-layer-01);
+  border-radius: var(--cloudshop-radius-lg);
+  border: 1px solid var(--cds-border-subtle);
+  margin-top: var(--cloudshop-spacing-xl);
+  
+  &__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--cloudshop-spacing-md);
+  }
+  
+  &__text {
+    font-size: 0.9375rem;
+    color: var(--cds-text-secondary);
+    font-weight: 500;
+  }
+  
+  &__per-page {
+    display: flex;
+    align-items: center;
+    gap: var(--cloudshop-spacing-sm);
+    
+    .cds--select {
+      min-width: 100px;
+    }
+    
+    .cds--select-input {
+      background: var(--cds-field);
+      border-radius: var(--cloudshop-radius-sm);
+    }
+  }
+  
+  &__control {
+    .cds--pagination__button {
+      background: var(--cds-layer);
+      border: 1px solid var(--cds-border-subtle);
+      border-radius: var(--cloudshop-radius-sm);
+      transition: all var(--cloudshop-transition-fast);
+      
+      &:hover:not(:disabled) {
+        background: var(--cds-layer-hover);
+        border-color: var(--cloudshop-primary);
+        transform: translateY(-1px);
+      }
+      
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+    
+    .cds--pagination__page {
+      &--active {
+        background: var(--cloudshop-primary);
+        color: white;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// VIEW TOGGLE
+// ============================================================================
+
+.view-toggle {
+  .cds--content-switcher {
+    background: var(--cds-layer);
+    border-radius: var(--cloudshop-radius-md);
+    border: 1px solid var(--cds-border-subtle);
+    padding: 4px;
+  }
+  
+  .cds--content-switcher-btn {
+    min-width: 80px;
+    border-radius: var(--cloudshop-radius-sm);
+    transition: all var(--cloudshop-transition-fast);
+    
+    &:hover:not(.cds--content-switcher--selected) {
+      background: var(--cds-layer-hover);
+    }
+    
+    &.cds--content-switcher--selected {
+      background: var(--cloudshop-primary);
+      color: white;
+      box-shadow: var(--cloudshop-shadow-sm);
+    }
+  }
+  
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+  }
+  
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE
+// ============================================================================
+
+@media (max-width: 672px) {
+  .active-filters {
+    flex-direction: column;
+    align-items: stretch;
+    
+    &__label {
+      width: 100%;
+    }
+    
+    &__tags {
+      width: 100%;
+    }
+  }
+  
+  .sort-dropdown {
+    width: 100%;
+    min-width: 0;
+  }
+  
+  .product-pagination {
+    padding: var(--cloudshop-spacing-md);
+    
+    &__summary {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    &__text {
+      text-align: center;
+    }
+    
+    &__per-page {
+      justify-content: center;
+    }
+  }
+  
+  .view-toggle {
+    width: 100%;
+    
+    .cds--content-switcher {
+      width: 100%;
+    }
+    
+    .cds--content-switcher-btn {
+      flex: 1;
+    }
+  }
+}
+
+// ============================================================================
+// ANIMATIONS
+// ============================================================================
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Made with Bob

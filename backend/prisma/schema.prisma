@@ -1,0 +1,290 @@
+// CloudShop Recommendations Engine - Prisma Schema
+// Security-First Design with GDPR Compliance
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// USER MODEL - Contains PII (Personally Identifiable Information)
+// =============================================================================
+model User {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique @db.VarChar(255)
+  
+  // Personal Information [PII]
+  firstName String   @map("first_name") @db.VarChar(100)
+  lastName  String   @map("last_name") @db.VarChar(100)
+  phone     String?  @db.VarChar(20)
+  
+  // Authentication
+  passwordHash String @map("password_hash") @db.VarChar(255)
+  
+  // GDPR Compliance
+  marketingConsent  Boolean  @default(false) @map("marketing_consent")
+  analyticsConsent  Boolean  @default(false) @map("analytics_consent")
+  dataRetentionUntil DateTime? @map("data_retention_until") @db.Timestamp
+  
+  // Soft Delete (GDPR Right to be Forgotten)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamp
+  
+  // Metadata
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp
+  lastLogin DateTime? @map("last_login") @db.Timestamp
+  isActive  Boolean  @default(true) @map("is_active")
+  
+  // Relations
+  addresses       Address[]
+  paymentMethods  PaymentMethod[]
+  orders          Order[]
+  interactions    UserInteraction[]
+  accessLogs      UserAccessLog[]
+  
+  @@index([email])
+  @@index([createdAt])
+  @@index([deletedAt])
+  @@map("users")
+}
+
+// =============================================================================
+// ADDRESS MODEL - Shipping/Billing Addresses [PII]
+// =============================================================================
+model Address {
+  id         String  @id @default(uuid()) @db.Uuid
+  userId     String  @map("user_id") @db.Uuid
+  
+  // Address Fields [PII]
+  street     String  @db.VarChar(255)
+  city       String  @db.VarChar(100)
+  postalCode String  @map("postal_code") @db.VarChar(20)
+  country    String  @db.Char(2) // ISO 3166-1 alpha-2
+  
+  // Address Type
+  type       AddressType @default(SHIPPING)
+  isDefault  Boolean     @default(false) @map("is_default")
+  
+  // Metadata
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamp
+  
+  // Relations
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@map("addresses")
+}
+
+enum AddressType {
+  SHIPPING
+  BILLING
+}
+
+// =============================================================================
+// PAYMENT METHOD MODEL - PCI-DSS Compliant (NO CVV!)
+// =============================================================================
+model PaymentMethod {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  
+  // Payment Provider Integration
+  paymentProvider PaymentProvider @map("payment_provider")
+  providerToken   String   @map("provider_token") @db.VarChar(255) // Token from Stripe/Adyen
+  
+  // Safe Metadata (for UI display)
+  cardLast4       String?  @map("card_last_four") @db.Char(4)
+  cardBrand       String?  @map("card_brand") @db.VarChar(20) // VISA, Mastercard, etc.
+  expiryMonth     Int?     @map("expiry_month") @db.SmallInt
+  expiryYear      Int?     @map("expiry_year") @db.SmallInt
+  
+  // SEPA/IBAN (encrypted at application level before storage)
+  ibanEncrypted   Bytes?   @map("iban_encrypted") // AES-256-GCM encrypted
+  
+  // Metadata
+  isDefault       Boolean  @default(false) @map("is_default")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamp
+  
+  // Relations
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@map("payment_methods")
+}
+
+enum PaymentProvider {
+  STRIPE
+  ADYEN
+  PAYPAL
+  SEPA
+}
+
+// =============================================================================
+// PRODUCT MODEL
+// =============================================================================
+model Product {
+  id            String   @id @default(uuid()) @db.Uuid
+  sku           String   @unique @db.VarChar(50)
+  name          String   @db.VarChar(255)
+  description   String?  @db.Text
+  category      String   @db.VarChar(100)
+  
+  // Pricing
+  price         Decimal  @db.Decimal(10, 2)
+  currency      String   @default("EUR") @db.Char(3)
+  
+  // Inventory
+  stockQuantity Int      @default(0) @map("stock_quantity")
+  
+  // Media
+  imageUrl      String?  @map("image_url") @db.VarChar(500)
+  
+  // Metadata
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamp
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamp
+  
+  // Relations
+  orderItems    OrderItem[]
+  interactions  UserInteraction[]
+  
+  @@index([category])
+  @@index([price])
+  @@index([isActive])
+  @@map("products")
+}
+
+// =============================================================================
+// ORDER MODEL
+// =============================================================================
+model Order {
+  id            String      @id @default(uuid()) @db.Uuid
+  userId        String?     @map("user_id") @db.Uuid // Nullable for guest checkout
+  
+  // Order Details
+  status        OrderStatus @default(PENDING)
+  totalAmount   Decimal     @map("total_amount") @db.Decimal(10, 2)
+  currency      String      @default("EUR") @db.Char(3)
+  
+  // Shipping Address [PII]
+  shippingStreet     String? @map("shipping_street") @db.VarChar(255)
+  shippingCity       String? @map("shipping_city") @db.VarChar(100)
+  shippingPostalCode String? @map("shipping_postal_code") @db.VarChar(20)
+  shippingCountry    String? @map("shipping_country") @db.Char(2)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp
+  shippedAt     DateTime? @map("shipped_at") @db.Timestamp
+  deliveredAt   DateTime? @map("delivered_at") @db.Timestamp
+  
+  // Relations
+  user          User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items         OrderItem[]
+  
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+// =============================================================================
+// ORDER ITEM MODEL
+// =============================================================================
+model OrderItem {
+  id          String  @id @default(uuid()) @db.Uuid
+  orderId     String  @map("order_id") @db.Uuid
+  productId   String? @map("product_id") @db.Uuid // Nullable if product deleted
+  
+  // Item Details
+  quantity    Int
+  unitPrice   Decimal @map("unit_price") @db.Decimal(10, 2)
+  totalPrice  Decimal @map("total_price") @db.Decimal(10, 2)
+  
+  // Relations
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+// =============================================================================
+// USER INTERACTION MODEL - For Recommendation Engine
+// =============================================================================
+model UserInteraction {
+  id              BigInt          @id @default(autoincrement())
+  userId          String          @map("user_id") @db.Uuid
+  productId       String          @map("product_id") @db.Uuid
+  
+  // Interaction Details
+  interactionType InteractionType @map("interaction_type")
+  sessionId       String?         @map("session_id") @db.VarChar(255)
+  
+  // Context
+  durationSeconds Int?            @map("duration_seconds")
+  source          String?         @db.VarChar(100) // search, recommendation, category
+  
+  // Timestamp
+  timestamp       DateTime        @default(now()) @db.Timestamp
+  
+  // Relations
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product         Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, productId])
+  @@index([timestamp])
+  @@index([interactionType])
+  @@map("user_interactions")
+}
+
+enum InteractionType {
+  VIEW
+  CLICK
+  ADD_TO_CART
+  REMOVE_FROM_CART
+  PURCHASE
+  WISHLIST
+}
+
+// =============================================================================
+// USER ACCESS LOG - GDPR Audit Trail
+// =============================================================================
+model UserAccessLog {
+  id             BigInt   @id @default(autoincrement())
+  userId         String   @map("user_id") @db.Uuid
+  
+  // Access Details
+  accessedBy     String   @map("accessed_by") @db.VarChar(255) // Service/User ID
+  accessType     String   @map("access_type") @db.VarChar(50)  // READ, UPDATE, DELETE, EXPORT
+  ipAddress      String?  @map("ip_address") @db.Inet
+  
+  // What was accessed
+  fieldsAccessed String[] @map("fields_accessed") // Array of field names
+  
+  // Timestamp
+  timestamp      DateTime @default(now()) @db.Timestamp
+  
+  // Relations
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([timestamp])
+  @@index([accessType])
+  @@map("user_access_log")
+}

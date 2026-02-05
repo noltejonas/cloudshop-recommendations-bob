@@ -1,0 +1,33 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.not-found-page {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-07;
+}
+
+.not-found-content {
+  text-align: center;
+  
+  .not-found-404 {
+    font-size: 8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, $link-primary 0%, $link-secondary 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+  }
+  
+  h2 {
+    font-size: 2rem;
+    margin: $spacing-05 0;
+  }
+  
+  p {
+    color: $text-secondary;
+    margin: 0 0 $spacing-07;
+  }
+}

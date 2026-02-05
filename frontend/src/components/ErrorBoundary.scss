@@ -1,0 +1,36 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.error-boundary {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-07;
+}
+
+.error-boundary-content {
+  max-width: 600px;
+  text-align: center;
+  
+  .error-boundary-icon {
+    color: $support-error;
+    margin-bottom: $spacing-06;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 $spacing-05;
+  }
+  
+  p {
+    color: $text-secondary;
+    margin: 0 0 $spacing-07;
+  }
+  
+  .error-boundary-actions {
+    display: flex;
+    gap: $spacing-04;
+    justify-content: center;
+  }
+}

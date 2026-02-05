@@ -1,0 +1,321 @@
+/**
+ * LoginPage - Modern Design
+ */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cloudshop-spacing-lg);
+  position: relative;
+  overflow: hidden;
+  
+  // Animated background gradient
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(15, 98, 254, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(138, 63, 252, 0.08) 0%, transparent 50%),
+    var(--cds-background);
+  
+  // Animated gradient orbs
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: float 20s ease-in-out infinite;
+  }
+  
+  &::before {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(15, 98, 254, 0.4) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    animation-delay: 0s;
+  }
+  
+  &::after {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(138, 63, 252, 0.3) 0%, transparent 70%);
+    bottom: -250px;
+    right: -250px;
+    animation-delay: 10s;
+  }
+
+  &__container {
+    position: relative;
+    z-index: 1;
+    background: var(--cds-layer);
+    border-radius: var(--cloudshop-radius-xl);
+    padding: var(--cloudshop-spacing-xl);
+    box-shadow: var(--cloudshop-shadow-xl);
+    max-width: 480px;
+    width: 100%;
+    border: 1px solid var(--cds-border-subtle);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.6s ease-out;
+    
+    // Subtle inner glow
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--cloudshop-gradient-primary);
+      opacity: 0.5;
+      border-radius: var(--cloudshop-radius-xl) var(--cloudshop-radius-xl) 0 0;
+    }
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: var(--cloudshop-spacing-xl);
+    animation: slideIn 0.6s ease-out 0.1s both;
+  }
+
+  &__title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin: 0 0 var(--cloudshop-spacing-sm) 0;
+    letter-spacing: -0.03em;
+    background: var(--cloudshop-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 1.125rem;
+    color: var(--cds-text-secondary);
+    margin: 0;
+    font-weight: 400;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cloudshop-spacing-md);
+    margin-bottom: var(--cloudshop-spacing-xl);
+    animation: slideIn 0.6s ease-out 0.2s both;
+    
+    .cds--text-input-wrapper {
+      margin-bottom: 0;
+    }
+    
+    .cds--text-input {
+      background-color: var(--cds-field);
+      border-radius: var(--cloudshop-radius-md);
+      transition: all var(--cloudshop-transition-base);
+      
+      &:focus {
+        outline: 2px solid var(--cloudshop-primary);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__submit {
+    margin-top: var(--cloudshop-spacing-md);
+    width: 100%;
+    height: 48px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--cloudshop-gradient-primary);
+    border: none;
+    border-radius: var(--cloudshop-radius-md);
+    transition: all var(--cloudshop-transition-base);
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--cloudshop-shadow-lg);
+      filter: brightness(1.1);
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__demo-info {
+    padding: var(--cloudshop-spacing-lg);
+    background: var(--cds-layer-01);
+    border-radius: var(--cloudshop-radius-lg);
+    border: 1px solid var(--cds-border-subtle);
+    animation: slideIn 0.6s ease-out 0.3s both;
+    position: relative;
+    overflow: hidden;
+    
+    // Subtle gradient overlay
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--cloudshop-gradient-subtle);
+      pointer-events: none;
+    }
+    
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0 0 var(--cloudshop-spacing-sm) 0;
+      color: var(--cds-text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--cloudshop-spacing-xs);
+      
+      &::before {
+        content: '👥';
+        font-size: 1.25rem;
+      }
+    }
+
+    p {
+      margin: var(--cloudshop-spacing-xs) 0;
+      font-size: 0.875rem;
+      color: var(--cds-text-secondary);
+      line-height: 1.5;
+    }
+
+    ul {
+      margin: var(--cloudshop-spacing-md) 0;
+      padding-left: 0;
+      list-style: none;
+
+      li {
+        margin: var(--cloudshop-spacing-sm) 0;
+        font-size: 0.875rem;
+        color: var(--cds-text-secondary);
+        padding: var(--cloudshop-spacing-xs) var(--cloudshop-spacing-sm);
+        background: var(--cds-layer);
+        border-radius: var(--cloudshop-radius-sm);
+        border-left: 3px solid var(--cloudshop-primary);
+        transition: all var(--cloudshop-transition-fast);
+        
+        &:hover {
+          transform: translateX(4px);
+          border-left-color: var(--cloudshop-secondary);
+        }
+
+        strong {
+          color: var(--cds-text-primary);
+          font-weight: 600;
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 0.8125rem;
+        }
+      }
+    }
+  }
+
+  &__demo-password {
+    margin-top: var(--cloudshop-spacing-md) !important;
+    padding-top: var(--cloudshop-spacing-md);
+    border-top: 1px solid var(--cds-border-subtle);
+    font-weight: 600 !important;
+    color: var(--cds-text-primary) !important;
+    display: flex;
+    align-items: center;
+    gap: var(--cloudshop-spacing-xs);
+    
+    &::before {
+      content: '🔑';
+      font-size: 1.125rem;
+    }
+    
+    strong {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--cds-layer);
+      padding: 2px 8px;
+      border-radius: var(--cloudshop-radius-sm);
+      border: 1px solid var(--cds-border-subtle);
+    }
+  }
+  
+  // Notification styling
+  .cds--inline-notification {
+    margin-bottom: var(--cloudshop-spacing-md);
+    border-radius: var(--cloudshop-radius-md);
+    animation: slideIn 0.3s ease-out;
+  }
+}
+
+// ============================================================================
+// ANIMATIONS
+// ============================================================================
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+// ============================================================================
+// RESPONSIVE DESIGN
+// ============================================================================
+
+@media (max-width: 672px) {
+  .login-page {
+    padding: var(--cloudshop-spacing-md);
+    
+    &__container {
+      padding: var(--cloudshop-spacing-lg);
+    }
+
+    &__title {
+      font-size: 2.25rem;
+    }
+    
+    &__subtitle {
+      font-size: 1rem;
+    }
+    
+    &__demo-info {
+      padding: var(--cloudshop-spacing-md);
+      
+      ul li {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    &__title {
+      font-size: 2rem;
+    }
+    
+    &__demo-info {
+      h3 {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Made with Bob

@@ -1,0 +1,31 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.error-page {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-07;
+}
+
+.error-page-content {
+  text-align: center;
+  max-width: 600px;
+  
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 $spacing-05;
+  }
+  
+  p {
+    color: $text-secondary;
+    margin: 0 0 $spacing-07;
+  }
+  
+  .error-page-actions {
+    display: flex;
+    gap: $spacing-04;
+    justify-content: center;
+  }
+}

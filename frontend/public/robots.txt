@@ -1,0 +1,25 @@
+# CloudShop Robots.txt
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /orders
+Disallow: /order-confirmation
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://cloudshop.com/sitemap.xml
+
+# Crawl-delay for polite bots
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /

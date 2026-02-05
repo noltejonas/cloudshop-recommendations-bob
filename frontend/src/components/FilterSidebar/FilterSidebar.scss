@@ -1,0 +1,396 @@
+/**
+ * FilterSidebar Styles
+ * 
+ * Comprehensive styling for the filter sidebar with responsive behavior
+ */
+
+.filter-sidebar {
+  background: var(--cds-layer);
+  border-radius: var(--cloudshop-radius-lg);
+  border: 1px solid var(--cds-border-subtle);
+  box-shadow: var(--cloudshop-shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  
+  // ============================================================================
+  // DESKTOP SIDEBAR
+  // ============================================================================
+  
+  &--desktop {
+    position: sticky;
+    top: calc(48px + var(--cloudshop-spacing-lg)); // Header height + spacing
+    height: fit-content;
+    max-height: calc(100vh - 48px - var(--cloudshop-spacing-xl) * 2);
+    width: 256px;
+    flex-shrink: 0;
+    
+    @media (max-width: 1056px) {
+      width: 200px;
+    }
+  }
+  
+  // ============================================================================
+  // MOBILE DRAWER
+  // ============================================================================
+  
+  &--mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 320px;
+    max-width: 85vw;
+    z-index: 9999;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--cloudshop-shadow-xl);
+    border-radius: 0;
+    
+    &.filter-sidebar--open {
+      transform: translateX(0);
+    }
+  }
+  
+  // ============================================================================
+  // OVERLAY
+  // ============================================================================
+  
+  &__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  // ============================================================================
+  // CONTENT
+  // ============================================================================
+  
+  &__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  // ============================================================================
+  // HEADER
+  // ============================================================================
+  
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--cloudshop-spacing-lg);
+    border-bottom: 1px solid var(--cds-border-subtle);
+    background: var(--cds-layer-01);
+  }
+  
+  &__title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--cloudshop-spacing-sm);
+  }
+  
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--cds-text-primary);
+  }
+  
+  &__count {
+    font-weight: 600;
+  }
+  
+  &__close {
+    flex-shrink: 0;
+  }
+  
+  // ============================================================================
+  // ACCORDION
+  // ============================================================================
+  
+  &__accordion {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: var(--cds-layer);
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: var(--cds-border-subtle);
+      border-radius: 4px;
+      
+      &:hover {
+        background: var(--cds-border-strong);
+      }
+    }
+    
+    .cds--accordion__item {
+      border-top: 1px solid var(--cds-border-subtle);
+      
+      &:last-child {
+        border-bottom: 1px solid var(--cds-border-subtle);
+      }
+    }
+    
+    .cds--accordion__heading {
+      background: var(--cds-layer);
+      
+      &:hover {
+        background: var(--cds-layer-hover);
+      }
+    }
+    
+    .cds--accordion__title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--cds-text-primary);
+    }
+    
+    .cds--accordion__content {
+      padding: 0;
+    }
+  }
+  
+  // ============================================================================
+  // SECTIONS
+  // ============================================================================
+  
+  &__section {
+    padding: var(--cloudshop-spacing-md);
+  }
+  
+  &__empty {
+    font-size: 0.875rem;
+    color: var(--cds-text-secondary);
+    font-style: italic;
+    margin: 0;
+  }
+  
+  // ============================================================================
+  // CHECKBOX GROUP
+  // ============================================================================
+  
+  &__checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cloudshop-spacing-sm);
+    
+    &--scrollable {
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: var(--cloudshop-spacing-xs);
+      
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+      
+      &::-webkit-scrollbar-track {
+        background: var(--cds-layer);
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background: var(--cds-border-subtle);
+        border-radius: 3px;
+        
+        &:hover {
+          background: var(--cds-border-strong);
+        }
+      }
+    }
+    
+    .cds--checkbox-label {
+      font-size: 0.875rem;
+      color: var(--cds-text-primary);
+    }
+  }
+  
+  // ============================================================================
+  // PRICE INPUTS
+  // ============================================================================
+  
+  &__price-inputs {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--cloudshop-spacing-sm);
+    margin-bottom: var(--cloudshop-spacing-sm);
+    
+    .cds--number-input {
+      flex: 1;
+    }
+    
+    .cds--label {
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+    }
+    
+    .cds--number-input__input-wrapper {
+      input {
+        font-size: 0.875rem;
+      }
+    }
+  }
+  
+  &__price-separator {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--cds-text-secondary);
+    padding-bottom: 8px;
+  }
+  
+  &__price-apply {
+    width: 100%;
+  }
+  
+  // ============================================================================
+  // RATING
+  // ============================================================================
+  
+  &__rating-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cloudshop-spacing-xs);
+  }
+  
+  &__rating-option {
+    display: flex;
+    align-items: center;
+    gap: var(--cloudshop-spacing-sm);
+    padding: var(--cloudshop-spacing-sm);
+    background: var(--cds-layer);
+    border: 1px solid var(--cds-border-subtle);
+    border-radius: var(--cloudshop-radius-md);
+    cursor: pointer;
+    transition: all var(--cloudshop-transition-fast);
+    
+    &:hover {
+      background: var(--cds-layer-hover);
+      border-color: var(--cloudshop-primary);
+      transform: translateX(2px);
+    }
+    
+    &--selected {
+      background: var(--cds-layer-selected);
+      border-color: var(--cloudshop-primary);
+      box-shadow: var(--cloudshop-shadow-sm);
+      
+      .filter-sidebar__rating-text {
+        color: var(--cloudshop-primary);
+        font-weight: 600;
+      }
+    }
+  }
+  
+  &__stars {
+    display: flex;
+    gap: 2px;
+  }
+  
+  &__star {
+    &--filled {
+      fill: #f1c21b; // Carbon yellow
+    }
+    
+    &--empty {
+      fill: var(--cds-icon-secondary);
+    }
+  }
+  
+  &__rating-text {
+    font-size: 0.875rem;
+    color: var(--cds-text-secondary);
+    transition: all var(--cloudshop-transition-fast);
+  }
+  
+  // ============================================================================
+  // BRAND SEARCH
+  // ============================================================================
+  
+  &__brand-search {
+    margin-bottom: var(--cloudshop-spacing-sm);
+    
+    .cds--search-input {
+      background: var(--cds-field);
+      font-size: 0.875rem;
+    }
+  }
+  
+  // ============================================================================
+  // TOGGLE GROUP
+  // ============================================================================
+  
+  &__toggle-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cloudshop-spacing-md);
+    
+    .cds--toggle__label-text {
+      font-size: 0.875rem;
+      color: var(--cds-text-primary);
+    }
+  }
+  
+  // ============================================================================
+  // FOOTER
+  // ============================================================================
+  
+  &__footer {
+    padding: var(--cloudshop-spacing-md);
+    border-top: 1px solid var(--cds-border-subtle);
+    background: var(--cds-layer-01);
+  }
+  
+  &__clear-all {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+// ============================================================================
+// ANIMATIONS
+// ============================================================================
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE
+// ============================================================================
+
+@media (max-width: 672px) {
+  .filter-sidebar {
+    &--mobile {
+      width: 280px;
+    }
+    
+    &__header {
+      padding: var(--cloudshop-spacing-md);
+    }
+    
+    &__section {
+      padding: var(--cloudshop-spacing-sm) var(--cloudshop-spacing-md);
+    }
+  }
+}
+
+// Made with Bob

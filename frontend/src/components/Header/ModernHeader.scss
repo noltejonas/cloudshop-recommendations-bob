@@ -1,0 +1,283 @@
+/**
+ * Modern Header Styles
+ * Clean, professional e-commerce header design
+ */
+
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+// ============================================================================
+// MAIN HEADER
+// ============================================================================
+
+.modern-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  position: sticky !important;
+  top: 0;
+  z-index: 1000 !important;
+  height: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+
+  @include breakpoint-down(md) {
+    height: 56px !important;
+  }
+}
+
+// ============================================================================
+// BRAND/LOGO
+// ============================================================================
+
+.modern-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.modern-header__brand-icon {
+  color: #0f62fe;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.modern-header__brand-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0f62fe 0%, #8a3ffc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+
+  @include breakpoint-down(md) {
+    font-size: 1.125rem;
+  }
+}
+
+// ============================================================================
+// SEARCH BAR
+// ============================================================================
+
+.modern-header__search {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 $spacing-05;
+  display: flex;
+  align-items: center;
+
+  @include breakpoint-down(md) {
+    max-width: 400px;
+    margin: 0 $spacing-03;
+  }
+
+  @include breakpoint-down(sm) {
+    display: none; // Hide on very small screens
+  }
+
+  form {
+    width: 100%;
+  }
+
+  .cds--search {
+    background-color: #f4f4f4;
+    border-radius: 24px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+
+    &:focus-within {
+      background-color: #ffffff;
+      border-color: #0f62fe;
+      box-shadow: 0 2px 8px rgba(15, 98, 254, 0.15);
+    }
+
+    .cds--search-input {
+      background-color: transparent;
+      border: none;
+      padding-left: $spacing-05;
+      font-size: 0.875rem;
+
+      &::placeholder {
+        color: #8d8d8d;
+      }
+    }
+
+    .cds--search-magnifier-icon {
+      fill: #0f62fe;
+    }
+  }
+}
+
+// ============================================================================
+// ACTIONS (Cart, User)
+// ============================================================================
+
+.modern-header__actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  margin-left: auto;
+}
+
+.modern-header__cart-button {
+  position: relative;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #f4f4f4 !important;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.modern-header__cart-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #da1e28 0%, #fa4d56 100%);
+  color: #ffffff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: badge-pop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// ============================================================================
+// USER MENU
+// ============================================================================
+
+.modern-header__user-menu {
+  position: relative;
+}
+
+.modern-header__user-button {
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #f4f4f4 !important;
+    transform: translateY(-1px);
+  }
+}
+
+.modern-header__user-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+}
+
+.modern-header__user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  z-index: 1001;
+  animation: dropdown-slide 0.2s ease-out;
+  overflow: hidden;
+}
+
+@keyframes dropdown-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modern-header__user-email {
+  padding: $spacing-04 $spacing-05;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #161616;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f4f4f4;
+}
+
+.modern-header__user-menu-item {
+  width: 100%;
+  padding: $spacing-04 $spacing-05;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  color: #161616;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: #f4f4f4;
+  }
+
+  &--logout {
+    color: #da1e28;
+    font-weight: 500;
+
+    &:hover {
+      background-color: rgba(218, 30, 40, 0.1);
+    }
+  }
+}
+
+.modern-header__user-divider {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: $spacing-02 0;
+}
+
+// ============================================================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================================================
+
+@include breakpoint-down(md) {
+  .modern-header__actions {
+    gap: $spacing-02;
+  }
+
+  .modern-header__user-dropdown {
+    right: -8px;
+  }
+}
+
+// Made with Bob

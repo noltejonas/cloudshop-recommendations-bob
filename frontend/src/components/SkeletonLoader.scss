@@ -1,0 +1,27 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.product-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: $spacing-05;
+  padding: $spacing-05;
+}
+
+.product-skeleton-card {
+  background: $layer-01;
+  border-radius: 8px;
+  overflow: hidden;
+  
+  .product-skeleton-image {
+    width: 100%;
+    height: 300px;
+  }
+  
+  .product-skeleton-content {
+    padding: $spacing-05;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-03;
+  }
+}

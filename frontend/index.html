@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>CloudShop - Modern E-Commerce with AI Recommendations</title>
+    <meta name="title" content="CloudShop - Modern E-Commerce with AI Recommendations" />
+    <meta name="description" content="Discover personalized product recommendations powered by AI. Shop the latest trends with CloudShop's modern e-commerce platform." />
+    <meta name="keywords" content="e-commerce, online shopping, AI recommendations, fashion, electronics, home goods" />
+    <meta name="author" content="CloudShop" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cloudshop.com/" />
+    <meta property="og:title" content="CloudShop - Modern E-Commerce with AI Recommendations" />
+    <meta property="og:description" content="Discover personalized product recommendations powered by AI. Shop the latest trends with CloudShop's modern e-commerce platform." />
+    <meta property="og:image" content="https://cloudshop.com/og-image.jpg" />
+    <meta property="og:site_name" content="CloudShop" />
+    <meta property="og:locale" content="en_US" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://cloudshop.com/" />
+    <meta property="twitter:title" content="CloudShop - Modern E-Commerce with AI Recommendations" />
+    <meta property="twitter:description" content="Discover personalized product recommendations powered by AI. Shop the latest trends with CloudShop's modern e-commerce platform." />
+    <meta property="twitter:image" content="https://cloudshop.com/twitter-image.jpg" />
+    <meta name="twitter:creator" content="@cloudshop" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0f62fe" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CloudShop" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CloudShop",
+      "url": "https://cloudshop.com",
+      "description": "Modern e-commerce platform with AI-powered recommendations",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://cloudshop.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "CloudShop",
+      "url": "https://cloudshop.com",
+      "logo": "https://cloudshop.com/logo.png",
+      "sameAs": [
+        "https://www.facebook.com/cloudshop",
+        "https://www.twitter.com/cloudshop",
+        "https://www.instagram.com/cloudshop",
+        "https://www.linkedin.com/company/cloudshop"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-555-123-4567",
+        "contactType": "Customer Service",
+        "email": "support@cloudshop.com",
+        "availableLanguage": ["English", "German", "French", "Spanish"]
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 2rem; text-align: center; background: #f4f4f4;">
+        <h1>JavaScript Required</h1>
+        <p>CloudShop requires JavaScript to be enabled. Please enable JavaScript in your browser settings to continue.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
