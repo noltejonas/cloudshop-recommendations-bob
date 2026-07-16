@@ -69,3 +69,8 @@ data/seed/payments.json
 .cache/
 temp/
 tmp/
+# Bob IDE config (may contain secrets)
+.bob/mcp.json
+
+# Data files
+.data/
